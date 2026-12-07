@@ -1,0 +1,32 @@
+{
+  "name": "ai-qa-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:manual": "tsx src/scripts/generateManualTests.ts",
+    "generate:automation": "tsx src/scripts/generateAutomationTests.ts",
+    "execute:tests": "tsx src/scripts/executePlaywrightTests.ts",
+    "analyze:failures": "tsx src/scripts/analyzeFailures.ts",
+    "jira:test": "tsx src/scripts/testJiraConnection.ts",
+    "jira:create-bug": "tsx src/scripts/createJiraBug.ts",
+    "ai-qa:full": "tsx src/scripts/runAiQaPipeline.ts",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "@openai/agents": "^0.22.0",
+    "zod": "^4.6.7",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

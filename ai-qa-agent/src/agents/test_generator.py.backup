@@ -1,0 +1,28 @@
+
+from agno.agent import Agent
+from agno.models.openai import OpenAIResponses
+
+test_case_agent = Agent(
+    name="Manual Test Case Generator",
+    model=OpenAIResponses(id="gpt-5.5"),
+    instructions=[
+        "You are an experienced QA engineer.",
+        "Analyze the Jira requirement and acceptance criteria.",
+        "Generate positive, negative, boundary, UI, functional",
+        "and regression test cases.",
+        "Assign High, Medium or Low priority.",
+        "Identify missing requirements as open questions.",
+        "Do not invent application behavior.",
+        "Return valid JSON only.",
+    ],
+    markdown=False,
+)
+
+
+def generate_manual_tests(issue_text: str) -> str:
+    response = test_case_agent.run(
+        f"Generate manual test cases for this Jira issue:\n"
+        f"{issue_text}"
+    )
+
+    return response.content

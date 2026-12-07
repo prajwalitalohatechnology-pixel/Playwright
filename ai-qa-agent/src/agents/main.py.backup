@@ -1,0 +1,45 @@
+
+from jira_client import get_issue, adf_to_text, create_bug
+
+def run_qa_agent(issue_key: str):
+    # Step 1: Fetch Jira issue
+    issue = get_issue(issue_key)
+
+    fields = issue["fields"]
+
+    summary = fields["summary"]
+    description = adf_to_text(fields.get("description"))
+
+    issue_text = f"""
+    Jira Issue: {issue_key}
+    Summary: {summary}
+    Description: {description}
+    """
+
+    # Step 2: Generate manual test cases
+    manual_tests = generate_manual_tests(issue_text)
+
+    # Step 3: Save manual test cases
+    save_manual_tests(issue_key, manual_tests)
+
+    # Step 4: Generate Playwright TypeScript
+    generate_playwright_tests(manual_tests)
+
+    # Step 5: Execute Playwright
+    execution_result = execute_playwright()
+
+    # Step 6: Analyze failures
+    failures = analyze_failures(execution_result)
+
+    # Step 7: Create Jira bugs only for confirmed defects
+    for failure in failures:
+        if failure["createBug"]:
+            bug = create_bug(
+                summary=failure["summary"],
+                description=failure["description"],
+                original_issue=issue_key,
+            )
+
+            print(f"Created Jira bug: {bug['key']}")
+
+    return execution_result
