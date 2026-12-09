@@ -1,201 +1,247 @@
-# Manual Test Cases - QTP-2
+# Manual Test Cases - QTP-5
 
 ## Requirement Summary
 
-Verification of login behavior when attempting authentication with an unregistered email/username, confirming proper error display and that the user remains on the root login URL rather than an outdated /login route.
+Verify that NOW generates the applicable Individual General Tab alerts after changes are saved, using the staff alert configurations established in Classic. Alert Choice is All Individuals, Activate My Alerts is Yes, and staff Evergreen Support has the three applicable alerts enabled.
 
 ## Open Questions
 
-- SauceDemo standard login accepts usernames rather than email addresses; should the field accept generic email formats or standard SauceDemo username formats?
-- What is the exact text specification for the login failure message: 'Invalid email or password.' or SauceDemo's default 'Epic sadface: Username and password do not match any user in this service'?
-- Is the root URL ('/') officially designated as the permanent login page URL across all environments, or will a dedicated '/login' route be introduced in future releases?
+- Which fields are included in the Change in Person General Information alert, and are all such edits expected to trigger it?
+- How quickly should alerts appear after saving, and where should Evergreen Support review them?
+- Should duplicate alerts be suppressed when multiple qualifying fields are changed in a single save?
 
 ## Test Cases
 
-### TC_001 - Verify login failure and error message display with an unregistered email
-
-- Category: Negative
-- Priority: High
-
-**Preconditions**
-
-- User is not authenticated.
-- The email address does not exist in the system database.
-
-**Test Data**
-
-- Email: unregistered_user_test@example.com
-- Password: Password123!
-
-**Test Steps**
-
-1. Navigate to the application login page URL (https://www.saucedemo.com/).
-   Expected: Login page is loaded successfully showing username/email and password fields.
-
-2. Enter an unregistered email into the Email/Username input field.
-   Expected: Unregistered email text is entered into the field.
-
-3. Enter a valid format password into the Password input field.
-   Expected: Password is masked and entered into the field.
-
-4. Click the Login button.
-   Expected: User is not logged in, error message is displayed indicating invalid credentials, and the browser URL remains at root ('/').
-
-**Final Expected Result**
-
-Login fails, an error message is visible to the user, and the URL does not redirect to '/login' or authenticated dashboard.
-
----
-
-### TC_002 - Verify current URL route remains on root login page after failed authentication
-
-- Category: Regression
-- Priority: High
-
-**Preconditions**
-
-- User is on the login page (https://www.saucedemo.com/).
-
-**Test Data**
-
-- Email/Username: non_existent_account@test.com
-- Password: AnyPassword999
-
-**Test Steps**
-
-1. Observe the current browser URL.
-   Expected: URL is 'https://www.saucedemo.com/'.
-
-2. Enter invalid credentials into Email/Username and Password fields.
-   Expected: Credentials are populated.
-
-3. Click the Login button.
-   Expected: Login attempt fails.
-
-4. Inspect the browser address bar for route redirection.
-   Expected: URL strictly remains 'https://www.saucedemo.com/' and does not append '/login'.
-
-**Final Expected Result**
-
-The application stays at the root URL ('/') and does not route to an outdated or non-existent '/login' path.
-
----
-
-### TC_003 - Verify successful login navigation with valid credentials
+### TC_001 - Verify primary-address change generates an alert in NOW
 
 - Category: Positive
 - Priority: High
 
 **Preconditions**
 
-- A registered user account exists and is in active status.
-- User is on the login page.
+- Evergreen Support is logged into NOW.
+- Classic My Alerts Options is configured for Evergreen Support.
+- Change in Person Primary Address is enabled.
+- Alert Choice is All Individuals.
+- Activate My Alerts is Yes.
+- Joy J Joy (ID: 578) is available.
 
 **Test Data**
 
-- Username: standard_user
-- Password: secret_sauce
+- Individual: Joy J Joy (ID: 578)
+- Alert: Change in Person Primary Address
+- Alert Choice: All Individuals
+- Activate My Alerts: Yes
 
 **Test Steps**
 
-1. Navigate to the login page (https://www.saucedemo.com/).
-   Expected: Login form is displayed.
-
-2. Enter valid registered credentials in the username/email and password fields.
-   Expected: Credentials are typed successfully.
-
-3. Click the Login button.
-   Expected: User is authenticated and redirected away from the login page to the inventory/dashboard page.
+1. Open Joy J Joy in NOW Individuals and navigate to the General Tab.
+   - Expected: The individual's General Tab opens.
+2. Change the Primary Address to valid different values.
+   - Expected: The Primary Address fields accept and display the changed values.
+3. Save the General Tab changes.
+   - Expected: The changes save successfully.
+4. Review Evergreen Support's generated alerts.
+   - Expected: A Change in Person Primary Address alert is generated for the individual.
 
 **Final Expected Result**
 
-User successfully logs in and is navigated to the authenticated application landing page.
+A primary-address change saved in NOW generates the corresponding configured alert.
 
----
+### TC_002 - Verify general-information change generates an alert in NOW
 
-### TC_004 - Verify UI presentation and dismissal of the login error banner
-
-- Category: UI
-- Priority: Medium
+- Category: Positive
+- Priority: High
 
 **Preconditions**
 
-- User is on the login page.
+- Evergreen Support is logged into NOW.
+- Classic alert settings are saved.
+- Change in Person General Information is enabled.
+- Alert Choice is All Individuals.
+- Activate My Alerts is Yes.
+- Joy J Joy (ID: 578) is available.
 
 **Test Data**
 
-- Email: unknown_account@domain.org
-- Password: TempPassword!1
+- Individual: Joy J Joy (ID: 578)
+- Changed field: Date of Birth
+- Alert: Change in Person General Information
+- Alert Choice: All Individuals
+- Activate My Alerts: Yes
 
 **Test Steps**
 
-1. Enter an unregistered email and password, then click Login.
-   Expected: Error container appears with an error icon, error text, and a close/dismiss button.
-
-2. Verify styling of error message (red highlight on inputs, readable font, proper alignment).
-   Expected: Error message and input highlight styles render consistently according to UI standards.
-
-3. Click the error message close button (if present) or re-focus the input field.
-   Expected: Error container can be dismissed or user can edit inputs freely.
+1. Open Joy J Joy in NOW Individuals and navigate to the General Tab.
+   - Expected: The individual's General Tab opens.
+2. Change Date of Birth to a valid, different value.
+   - Expected: Date of Birth updates in the General Tab.
+3. Save the General Tab changes.
+   - Expected: The changes save successfully.
+4. Review Evergreen Support's generated alerts.
+   - Expected: A Change in Person General Information alert is generated for the individual.
 
 **Final Expected Result**
 
-The error notification is clearly visible, styled as an error alert, and does not break page layout.
+A qualifying general-information change saved in NOW generates the corresponding configured alert.
 
----
+### TC_003 - Verify Next LOC Due Date change continues to generate an alert
 
-### TC_005 - Verify boundary limits for username/email input with maximum character length
-
-- Category: Boundary
-- Priority: Medium
+- Category: Regression
+- Priority: High
 
 **Preconditions**
 
-- User is on the login page.
+- Evergreen Support is logged into NOW.
+- Next LOC Due Date alert is enabled in Classic.
+- Alert Choice is All Individuals.
+- Activate My Alerts is Yes.
+- Joy J Joy (ID: 578) is available.
 
 **Test Data**
 
-- Email: a255char_unregistered_string_repeated_until_max_length@example.com
-- Password: NormalPassword1!
+- Individual: Joy J Joy (ID: 578)
+- Alert: Next LOC Due Date
+- Alert Choice: All Individuals
+- Activate My Alerts: Yes
 
 **Test Steps**
 
-1. Enter an unregistered email string of 255 characters into the username/email field.
-   Expected: Input field accepts or appropriately restricts characters without browser freezing.
-
-2. Enter a valid password and click Login.
-   Expected: System attempts validation and displays invalid credentials error; user remains on the root login URL.
+1. Open Joy J Joy in NOW Individuals and navigate to the General Tab.
+   - Expected: The individual's General Tab opens.
+2. Change Next LOC Due Date to a valid different date.
+   - Expected: Next LOC Due Date accepts the new value.
+3. Save the General Tab changes.
+   - Expected: The changes save successfully.
+4. Review Evergreen Support's generated alerts.
+   - Expected: The Next LOC Due Date alert is generated for the individual.
 
 **Final Expected Result**
 
-Long unregistered strings are handled gracefully without application crash and result in an error message at root URL.
+A Next LOC Due Date change saved in NOW continues to generate the corresponding alert.
 
----
-
-### TC_006 - Verify functional error behavior when email and password fields are submitted empty
+### TC_004 - Verify all applicable alerts generate in a single save
 
 - Category: Functional
+- Priority: High
+
+**Preconditions**
+
+- Evergreen Support has all three alerts enabled in Classic.
+- Alert Choice is All Individuals.
+- Activate My Alerts is Yes.
+- Joy J Joy (ID: 578) is available.
+
+**Test Data**
+
+- Individual: Joy J Joy (ID: 578)
+- Changed fields: Primary Address, Date of Birth, Next LOC Due Date
+- Enabled alerts: All three listed for QTP-5
+
+**Test Steps**
+
+1. Open Joy J Joy in NOW Individuals and navigate to the General Tab.
+   - Expected: The individual's General Tab opens.
+2. Change the Primary Address, Date of Birth, and Next LOC Due Date.
+   - Expected: All changed values are displayed in the General Tab.
+3. Save all changes together.
+   - Expected: The save succeeds without validation or application errors.
+4. Review the generated alerts.
+   - Expected: Three applicable alerts are present: Change in Person Primary Address, Change in Person General Information, and Next LOC Due Date.
+
+**Final Expected Result**
+
+Saving multiple qualifying General Tab changes generates each applicable alert exactly once unless a documented deduplication rule requires otherwise.
+
+### TC_005 - Verify alerts are not generated when Activate My Alerts is No
+
+- Category: Negative
+- Priority: High
+
+**Preconditions**
+
+- Evergreen Support is logged into NOW.
+- Classic Alert Choices are enabled.
+- Activate My Alerts is set to No.
+- Joy J Joy (ID: 578) is available.
+
+**Test Data**
+
+- Staff: Evergreen Support
+- Activate My Alerts: No
+- Changed fields: Primary Address, Date of Birth, Next LOC Due Date
+
+**Test Steps**
+
+1. Open Joy J Joy and change the Primary Address in NOW.
+   - Expected: The changed address is available for saving.
+2. Save the change.
+   - Expected: The General Tab save succeeds.
+3. Change Date of Birth and Next LOC Due Date, then save.
+   - Expected: The General Tab save succeeds.
+4. Review Evergreen Support's alerts.
+   - Expected: No newly generated alerts are present for the saved changes.
+
+**Final Expected Result**
+
+With alerts deactivated, NOW does not generate the applicable alert notifications.
+
+### TC_006 - Verify saving without an actual field change does not generate alerts
+
+- Category: Negative
 - Priority: Medium
 
 **Preconditions**
 
-- User is on the login page.
+- Evergreen Support has all three alerts enabled and activated.
+- Joy J Joy (ID: 578) is open in NOW.
 
 **Test Data**
 
-- Email: <empty>
-- Password: <empty>
+- Changed fields: None
+- Alert Choice: All Individuals
+- Activate My Alerts: Yes
 
 **Test Steps**
 
-1. Leave both Email/Username and Password fields empty.
-   Expected: Fields remain blank.
-
-2. Click the Login button.
-   Expected: Validation error is displayed indicating required fields, and the user remains on 'https://www.saucedemo.com/'.
+1. Open the General Tab without changing any qualifying field.
+   - Expected: The existing values remain unchanged.
+2. Save the General Tab.
+   - Expected: The save completes normally.
+3. Review Evergreen Support's alerts.
+   - Expected: No change-specific alert is created because no qualifying value changed.
 
 **Final Expected Result**
 
-System displays required field error messages and maintains the root URL route.
+A save with no actual qualifying field change does not generate primary-address, general-information, or LOC alerts.
 
----
+### TC_007 - Verify NOW and Classic alert consistency
+
+- Category: Regression
+- Priority: High
+
+**Preconditions**
+
+- The same staff, individual, and alert configuration are available in Classic and NOW.
+- Classic and NOW use the same test data.
+- Evergreen Support has all three alerts enabled and activated.
+
+**Test Data**
+
+- Staff: Evergreen Support
+- Individual: Joy J Joy (ID: 578)
+- Alert Choice: All Individuals
+- Activate My Alerts: Yes
+
+**Test Steps**
+
+1. In Classic, change and save one of the applicable fields on Joy J Joy.
+   - Expected: Classic generates the applicable configured alert.
+2. In NOW, make the corresponding change and save it.
+   - Expected: NOW generates the same applicable configured alert.
+3. Repeat for Primary Address, Date of Birth/general information, and Next LOC Due Date.
+   - Expected: NOW alert results match Classic behavior for all applicable fields unless an intentional documented difference exists.
+
+**Final Expected Result**
+
+NOW alert behavior is consistent with Classic for primary-address, general-information, and Next LOC Due Date changes.

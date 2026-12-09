@@ -34,7 +34,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
-     baseURL: 'https://192.168.70.183/now',
+     baseURL: 'https://v35.precisioncare.com/now',
       ignoreHTTPSErrors: true, //  bypass self-signed cert
      headless: false,
     //browserName: 'chromium',

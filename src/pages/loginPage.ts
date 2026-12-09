@@ -10,7 +10,7 @@ export class LoginPage {
 
     // Methods
     async navigate() {
-        await this.page.goto('https://192.168.70.183/now/login');
+        await this.page.goto('https://v35.precisioncare.com/now-nd-270/login');
     }
 
     async login(user: string, pass: string) {

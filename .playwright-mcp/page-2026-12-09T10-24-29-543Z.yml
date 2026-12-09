@@ -1,0 +1,8 @@
+- generic [ref=e5]:
+  - img "Login Card" [ref=e7]
+  - generic [ref=e9]:
+    - textbox [active] [ref=e14]
+    - textbox [ref=e20]
+    - link "Forgot Password?" [ref=e22] [cursor=pointer]:
+      - /url: /now/forgot-password
+    - button "Log in" [ref=e23] [cursor=pointer]
